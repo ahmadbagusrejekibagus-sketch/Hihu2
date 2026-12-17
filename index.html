@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HIHU</title>
+<meta name="claude:search" content="Halaman iseng berbahasa Indonesia. Tekan tombol Lihat, layar penuh tulisan HIHU dan HP bergetar lama jika perangkat mendukung. Tombol Stop menghentikannya.">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffd91a;--fg:#2a0f4f;--b:#e8235a;box-sizing:border-box;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2a0f4f;--fg:#ffd91a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#2a0f4f;--fg:#ffd91a}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--fg);font-family:Bungee,Impact,sans-serif;overflow-x:hidden}
+#wall{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;padding:12px 8px 120px}
+#wall span{display:inline-block;animation:pop .3s both}
+@keyframes pop{from{transform:scale(0)}}
+button{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font:inherit;font-size:2rem;padding:20px 48px;border:4px solid var(--fg);border-radius:99px;background:var(--b);color:#fff;cursor:pointer}
+body.on button{top:auto;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%)}
+#note{position:fixed;top:60%;width:100%;text-align:center;font:14px sans-serif}
+@media (prefers-reduced-motion:reduce){#wall span{animation:none}}
+</style>
+</head>
+<body>
+<div id="wall"></div>
+<div id="note"></div>
+<button id="btn">Lihat</button>
+<div id="pop" hidden onclick="this.hidden=true" style="position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#000a"><div style="background:#fff;color:#000;border-radius:24px;padding:24px 36px;text-align:center;animation:pop .2s"><div style="font-size:7rem">🐵🖕</div><div style="font-size:3rem">FUCK!</div><small style="font-family:sans-serif">ketuk untuk tutup</small></div></div>
+<style>#pop[hidden]{display:none!important}</style>
+<script>
+const wall=document.getElementById('wall'),btn=document.getElementById('btn'),note=document.getElementById('note');
+let timer,kaget;
+const pop=document.getElementById('pop');
+function getar(p){try{return navigator.vibrate?navigator.vibrate(p):false}catch(e){return false}}
+btn.onclick=()=>{
+  if(document.body.classList.toggle('on')){
+    btn.textContent='Stop';
+    for(let i=0;i<300;i++){
+      const s=document.createElement('span');
+      s.textContent='HIHU';
+      s.style.fontSize=(18+Math.random()*34)+'px';
+      s.style.rotate=(Math.random()*30-15)+'deg';
+      s.style.animationDelay=(i*8)+'ms';
+      wall.appendChild(s);
+    }
+    const pola=Array(15).fill([900,100]).flat();
+    note.textContent=getar(pola)?'':'Getar tidak didukung di HP atau browser ini.';
+    timer=setTimeout(()=>note.textContent='',4000);
+    kaget=setTimeout(()=>pop.hidden=false,3000);
+  }else{
+    getar(0);clearTimeout(timer);clearTimeout(kaget);pop.hidden=true;
+    wall.textContent='';note.textContent='';btn.textContent='Lihat';
+  }
+};
+</script>
+</body>
+</html>
